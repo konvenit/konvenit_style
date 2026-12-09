@@ -408,3 +408,38 @@ Konvenit/UnpairedBangMethod:
     - save!
     - update!
     - validate!
+
+Konvenit/ConditionalExampleDescription:
+  Enabled: false
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/ControllerSpec:
+  Enabled: false
+  Include:
+    - "spec/controllers/**/*.rb"
+
+Konvenit/ExampleDescriptionLength:
+  Enabled: false
+  Max: 60
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/IteratedExamples:
+  Enabled: false
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/ModelCreateInSpec:
+  Enabled: false
+  AllowedReceivers:
+    - ActionDispatch::TestRequest
+    - FactoryBot
+    - Tempfile
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/TimeStub:
+  Enabled: true
+  Include:
+    - "spec/**/*.rb"

@@ -81,7 +81,7 @@ jobs:
           skip_install: true
           use_bundler: true
           rubocop_flags: >-
-            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Konvenit/UnpairedBangMethod,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
+            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Konvenit/UnpairedBangMethod,Konvenit/ConditionalExampleDescription,Konvenit/ControllerSpec,Konvenit/ExampleDescriptionLength,Konvenit/IteratedExamples,Konvenit/ModelCreateInSpec,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
           only_changed: true
           reporter: github-pr-review
           filter_mode: added
@@ -150,3 +150,32 @@ Memoize with `return @x if defined?(@x)`.
 A bang method needs its non-bang counterpart in the same class: `process_payment!` without
 `process_payment` is wrong. `AllowedMethods` lists the framework methods a class may override, such
 as `save!`. Runs on changed lines only.
+
+### Konvenit/ConditionalExampleDescription
+
+No `if`, `when` or `unless` in an `it` description: move the condition into a `context "when ..."`
+block. Runs on changed lines only.
+
+### Konvenit/ControllerSpec
+
+No new controller specs: cover the flow with a request or feature spec. The offense sits on the first
+line of a file under `spec/controllers/`, so the changed lines workflow reports it for new files only.
+
+### Konvenit/ExampleDescriptionLength
+
+An `it` description has at most `Max` characters, 60 by default. Runs on changed lines only.
+
+### Konvenit/IteratedExamples
+
+No examples, contexts or shared examples generated in an `each` loop: write each one out. Runs on
+changed lines only.
+
+### Konvenit/ModelCreateInSpec
+
+Specs build records with factories, not `Model.create`. `AllowedReceivers` lists constants whose
+`create` builds no record, such as `Tempfile`. Runs on changed lines only.
+
+### Konvenit/TimeStub
+
+No stubs on `Time`, `Date` or `DateTime`: freeze or travel the clock with `freeze_time`, `travel_to` or
+Timecop.
