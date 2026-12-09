@@ -307,6 +307,14 @@ Metrics/MethodLength:
 
 Naming/PredicatePrefix:
   Enabled: false
+  NamePrefix:
+    - is_
+    - does_
+    - can_
+  ForbiddenPrefixes:
+    - is_
+    - does_
+    - can_
 
 Rails/Date:
   Enabled: false
