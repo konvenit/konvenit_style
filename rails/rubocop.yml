@@ -38,9 +38,10 @@ Konvenit/CommentLength:
   Enabled: false
   Max: 2
 
-# NO MORE LINELENGTH CHECKING
+# Checked on changed lines only, see "Changed lines" at the end of this file.
 Layout/LineLength:
   Enabled: false
+  Max: 120
 
 Layout/HashAlignment:
   # http://www.rubydoc.info/gems/rubocop/RuboCop/Cop/Layout/AlignHash
@@ -246,3 +247,114 @@ Performance/DeleteSuffix:
 
 RSpec/Focus:
   Enabled: true
+
+# Checked in every file.
+
+Rails/EnvironmentVariableAccess:
+  Enabled: true
+
+Rails/HttpStatus:
+  Enabled: true
+
+Rails/Output:
+  Enabled: true
+
+Rails/OutputSafety:
+  Enabled: true
+
+Rails/ThreeStateBooleanColumn:
+  Enabled: true
+
+Rails/WhereNotWithMultipleConditions:
+  Enabled: true
+
+Capybara/RSpec/CurrentPathExpectation:
+  Enabled: true
+
+Performance/BlockGivenWithExplicitBlock:
+  Enabled: true
+
+Performance/Caller:
+  Enabled: true
+
+Performance/CompareWithBlock:
+  Enabled: true
+
+Performance/ConstantRegexp:
+  Enabled: true
+
+Performance/DoubleStartEndWith:
+  Enabled: true
+
+Performance/RedundantBlockCall:
+  Enabled: true
+
+Performance/RegexpMatch:
+  Enabled: true
+
+Performance/StringInclude:
+  Enabled: true
+
+Style/RedundantSort:
+  Enabled: true
+
+# Changed lines: too many offenses in existing code to enable everywhere.
+# Each app's reviewdog workflow runs them with --only on the lines a pull request adds (see README).
+
+Metrics/MethodLength:
+  Enabled: false
+  Max: 10
+
+Naming/PredicatePrefix:
+  Enabled: false
+
+Rails/Date:
+  Enabled: false
+
+Rails/HasManyOrHasOneDependent:
+  Enabled: false
+
+Rails/PluckId:
+  Enabled: false
+
+Rails/TimeZone:
+  Enabled: false
+
+Style/GuardClause:
+  Enabled: false
+
+Style/ImplicitRuntimeError:
+  Enabled: false
+
+Style/OpenStructUse:
+  Enabled: false
+
+Performance/CollectionLiteralInLoop:
+  Enabled: false
+
+Performance/MapCompact:
+  Enabled: false
+
+Performance/SelectMap:
+  Enabled: false
+
+Performance/Sum:
+  Enabled: false
+
+RSpec/AnyInstance:
+  Enabled: false
+
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/ExampleWording:
+  Enabled: false
+
+RSpec/NamedSubject:
+  Enabled: false
+
+RSpec/VerifiedDoubles:
+  Enabled: false
+
+Capybara/RSpec/VisibilityMatcher:
+  Enabled: false
