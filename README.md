@@ -81,7 +81,7 @@ jobs:
           skip_install: true
           use_bundler: true
           rubocop_flags: >-
-            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
+            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Konvenit/UnpairedBangMethod,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
           only_changed: true
           reporter: github-pr-review
           filter_mode: added
@@ -139,3 +139,14 @@ Autocorrectable.
 
 No `permit!` and no open hash (`metadata: {}`) in strong parameters: both accept every key. Specs are
 excluded, they build parameters for tests. Runs on changed lines only.
+
+### Konvenit/MemoizedFindBy
+
+No `@x ||= find_by(...)`: `||=` runs the query again on every call while the record does not exist.
+Memoize with `return @x if defined?(@x)`.
+
+### Konvenit/UnpairedBangMethod
+
+A bang method needs its non-bang counterpart in the same class: `process_payment!` without
+`process_payment` is wrong. `AllowedMethods` lists the framework methods a class may override, such
+as `save!`. Runs on changed lines only.

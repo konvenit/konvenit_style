@@ -395,3 +395,16 @@ Konvenit/UnrestrictedPermit:
   Enabled: false
   Exclude:
     - "spec/**/*"
+
+Konvenit/MemoizedFindBy:
+  Enabled: true
+
+Konvenit/UnpairedBangMethod:
+  Enabled: false
+  AllowedMethods:
+    - create!
+    - destroy!
+    - reload!
+    - save!
+    - update!
+    - validate!
