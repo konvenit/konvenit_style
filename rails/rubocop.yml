@@ -365,3 +365,33 @@ Konvenit/TicketReferenceComment:
 
 Konvenit/TodoComment:
   Enabled: false
+
+Konvenit/BooleanCast:
+  Enabled: true
+
+Konvenit/DeliverNow:
+  Enabled: true
+  Include:
+    - "app/**/*.rb"
+
+Konvenit/HelperMethod:
+  Enabled: false
+  AllowedMethods:
+    - current_user
+  Include:
+    - "app/controllers/**/*.rb"
+
+Konvenit/Sleep:
+  Enabled: false
+  Include:
+    - "app/jobs/**/*.rb"
+    - "app/workers/**/*.rb"
+    - "spec/**/*.rb"
+
+Konvenit/StartsWithAlias:
+  Enabled: true
+
+Konvenit/UnrestrictedPermit:
+  Enabled: false
+  Exclude:
+    - "spec/**/*"

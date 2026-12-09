@@ -81,7 +81,7 @@ jobs:
           skip_install: true
           use_bundler: true
           rubocop_flags: >-
-            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
+            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
           only_changed: true
           reporter: github-pr-review
           filter_mode: added
@@ -110,3 +110,32 @@ No `TODO`, `FIXME` or `HACK` notes in comments: track them as tickets. Runs on c
 
 No ticket numbers in comments: ticket context belongs in commits, branches and pull requests. `Pattern`
 is the regular expression of a ticket number, `\bMP-\d+\b` by default. Runs on changed lines only.
+
+### Konvenit/BooleanCast
+
+`to_bool` instead of `ActiveRecord::Type::Boolean.new.cast`: `to_bool` raises on a value it does not
+recognise, where `cast("flase")` returns `true`.
+
+### Konvenit/DeliverNow
+
+`deliver_later` instead of `deliver_now` under `app/`, so a slow mail server never holds up a request.
+
+### Konvenit/HelperMethod
+
+No `helper_method` in controllers: move the method into a presenter. `AllowedMethods` lists the
+accessors that stay, `current_user` by default. Runs on changed lines only.
+
+### Konvenit/Sleep
+
+No `sleep` in jobs and specs: Capybara matchers wait on their own, and a job re-enqueues itself with a
+delay. Runs on changed lines only.
+
+### Konvenit/StartsWithAlias
+
+`start_with?`/`end_with?` instead of the ActiveSupport aliases `starts_with?`/`ends_with?`.
+Autocorrectable.
+
+### Konvenit/UnrestrictedPermit
+
+No `permit!` and no open hash (`metadata: {}`) in strong parameters: both accept every key. Specs are
+excluded, they build parameters for tests. Runs on changed lines only.
