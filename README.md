@@ -81,7 +81,7 @@ jobs:
           skip_install: true
           use_bundler: true
           rubocop_flags: >-
-            --only Konvenit/CommentLength,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
+            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
           only_changed: true
           reporter: github-pr-review
           filter_mode: added
@@ -101,3 +101,12 @@ bundle exec rubocop --only Layout/LineLength,Metrics/MethodLength $(git diff --n
 
 Limits full-line comment blocks to 2 lines. Magic comments, rubocop directives and
 `annotate` blocks are ignored. Runs on changed lines only, see above.
+
+### Konvenit/TodoComment
+
+No `TODO`, `FIXME` or `HACK` notes in comments: track them as tickets. Runs on changed lines only.
+
+### Konvenit/TicketReferenceComment
+
+No ticket numbers in comments: ticket context belongs in commits, branches and pull requests. `Pattern`
+is the regular expression of a ticket number, `\bMP-\d+\b` by default. Runs on changed lines only.

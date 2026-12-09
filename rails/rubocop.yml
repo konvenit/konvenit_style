@@ -358,3 +358,10 @@ RSpec/VerifiedDoubles:
 
 Capybara/RSpec/VisibilityMatcher:
   Enabled: false
+
+Konvenit/TicketReferenceComment:
+  Enabled: false
+  Pattern: "\\bMP-\\d+\\b"
+
+Konvenit/TodoComment:
+  Enabled: false
