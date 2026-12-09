@@ -38,9 +38,10 @@ Konvenit/CommentLength:
   Enabled: false
   Max: 2
 
-# NO MORE LINELENGTH CHECKING
+# Checked on changed lines only, see "Changed lines" at the end of this file.
 Layout/LineLength:
   Enabled: false
+  Max: 120
 
 Layout/HashAlignment:
   # http://www.rubydoc.info/gems/rubocop/RuboCop/Cop/Layout/AlignHash
@@ -246,3 +247,208 @@ Performance/DeleteSuffix:
 
 RSpec/Focus:
   Enabled: true
+
+# Checked in every file.
+
+Rails/EnvironmentVariableAccess:
+  Enabled: true
+
+Rails/HttpStatus:
+  Enabled: true
+
+Rails/Output:
+  Enabled: true
+
+Rails/OutputSafety:
+  Enabled: true
+
+Rails/ThreeStateBooleanColumn:
+  Enabled: true
+
+Rails/WhereNotWithMultipleConditions:
+  Enabled: true
+
+Capybara/RSpec/CurrentPathExpectation:
+  Enabled: true
+
+Performance/BlockGivenWithExplicitBlock:
+  Enabled: true
+
+Performance/Caller:
+  Enabled: true
+
+Performance/CompareWithBlock:
+  Enabled: true
+
+Performance/ConstantRegexp:
+  Enabled: true
+
+Performance/DoubleStartEndWith:
+  Enabled: true
+
+Performance/RedundantBlockCall:
+  Enabled: true
+
+Performance/RegexpMatch:
+  Enabled: true
+
+Performance/StringInclude:
+  Enabled: true
+
+Style/RedundantSort:
+  Enabled: true
+
+# Changed lines: too many offenses in existing code to enable everywhere.
+# Each app's reviewdog workflow runs them with --only on the lines a pull request adds (see README).
+
+Metrics/MethodLength:
+  Enabled: false
+  Max: 10
+
+Naming/PredicatePrefix:
+  Enabled: false
+  NamePrefix:
+    - is_
+    - does_
+    - can_
+  ForbiddenPrefixes:
+    - is_
+    - does_
+    - can_
+
+Rails/Date:
+  Enabled: false
+
+Rails/HasManyOrHasOneDependent:
+  Enabled: false
+
+Rails/PluckId:
+  Enabled: false
+
+Rails/TimeZone:
+  Enabled: false
+
+Style/GuardClause:
+  Enabled: false
+
+Style/ImplicitRuntimeError:
+  Enabled: false
+
+Style/OpenStructUse:
+  Enabled: false
+
+Performance/CollectionLiteralInLoop:
+  Enabled: false
+
+Performance/MapCompact:
+  Enabled: false
+
+Performance/SelectMap:
+  Enabled: false
+
+Performance/Sum:
+  Enabled: false
+
+RSpec/AnyInstance:
+  Enabled: false
+
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/ExampleWording:
+  Enabled: false
+
+RSpec/NamedSubject:
+  Enabled: false
+
+RSpec/VerifiedDoubles:
+  Enabled: false
+
+Capybara/RSpec/VisibilityMatcher:
+  Enabled: false
+
+Konvenit/TicketReferenceComment:
+  Enabled: false
+  Pattern: "\\bMP-\\d+\\b"
+
+Konvenit/TodoComment:
+  Enabled: false
+
+Konvenit/BooleanCast:
+  Enabled: true
+
+Konvenit/DeliverNow:
+  Enabled: true
+  Include:
+    - "app/**/*.rb"
+  Exclude:
+    - "app/jobs/**/*.rb"
+    - "app/workers/**/*.rb"
+
+Konvenit/HelperMethod:
+  Enabled: false
+  AllowedMethods:
+    - current_user
+  Include:
+    - "app/controllers/**/*.rb"
+
+Konvenit/Sleep:
+  Enabled: false
+  Include:
+    - "app/jobs/**/*.rb"
+    - "app/workers/**/*.rb"
+    - "spec/**/*.rb"
+
+Konvenit/StartsWithAlias:
+  Enabled: true
+
+Konvenit/UnrestrictedPermit:
+  Enabled: false
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/MemoizedFindBy:
+  Enabled: true
+
+Konvenit/UnpairedBangMethod:
+  Enabled: false
+  AllowedMethods:
+    - create!
+    - destroy!
+    - reload!
+    - save!
+    - update!
+    - validate!
+
+Konvenit/ConditionalExampleDescription:
+  Enabled: false
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/ControllerSpec:
+  Enabled: false
+
+Konvenit/ExampleDescriptionLength:
+  Enabled: false
+  Max: 60
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/IteratedExamples:
+  Enabled: false
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/ModelCreateInSpec:
+  Enabled: false
+  AllowedReceivers:
+    - ActionDispatch::TestRequest
+    - FactoryBot
+    - Tempfile
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/TimeStub:
+  Enabled: true
+  Include:
+    - "spec/**/*.rb"
