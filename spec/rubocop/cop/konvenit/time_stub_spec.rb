@@ -29,4 +29,17 @@ RSpec.describe RuboCop::Cop::Konvenit::TimeStub, :config do
       end
     RUBY
   end
+
+  it "registers an offense for expect with a chained matcher" do
+    expect_offense(<<~RUBY)
+      expect(Time).to receive(:now).and_return(noon)
+      ^^^^^^^^^^^^ Freeze or travel the clock (`freeze_time`, `travel_to` or Timecop) instead of stubbing `Time`.
+    RUBY
+  end
+
+  it "accepts an expectation on the class that stubs nothing" do
+    expect_no_offenses(<<~RUBY)
+      expect(Date).to respond_to(:today)
+    RUBY
+  end
 end

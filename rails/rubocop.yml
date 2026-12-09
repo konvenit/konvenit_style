@@ -373,6 +373,9 @@ Konvenit/DeliverNow:
   Enabled: true
   Include:
     - "app/**/*.rb"
+  Exclude:
+    - "app/jobs/**/*.rb"
+    - "app/workers/**/*.rb"
 
 Konvenit/HelperMethod:
   Enabled: false
@@ -416,8 +419,6 @@ Konvenit/ConditionalExampleDescription:
 
 Konvenit/ControllerSpec:
   Enabled: false
-  Include:
-    - "spec/controllers/**/*.rb"
 
 Konvenit/ExampleDescriptionLength:
   Enabled: false

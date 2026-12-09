@@ -57,4 +57,45 @@ RSpec.describe RuboCop::Cop::Konvenit::UnpairedBangMethod, :config do
       end
     RUBY
   end
+
+  it "accepts a pair defined with private def" do
+    expect_no_offenses(<<~RUBY)
+      class Payment
+        private def process!; end
+        private def process; end
+      end
+    RUBY
+  end
+
+  it "accepts a pair defined in a class_methods block" do
+    expect_no_offenses(<<~RUBY)
+      module Importable
+        class_methods do
+          def import!; end
+
+          def import; end
+        end
+      end
+    RUBY
+  end
+
+  it "accepts a class method pair split between def self. and class << self" do
+    expect_no_offenses(<<~RUBY)
+      class Payment
+        def self.import!; end
+
+        class << self
+          def import; end
+        end
+      end
+    RUBY
+  end
+
+  it "accepts the negation operator" do
+    expect_no_offenses(<<~RUBY)
+      class Flag
+        def !; end
+      end
+    RUBY
+  end
 end

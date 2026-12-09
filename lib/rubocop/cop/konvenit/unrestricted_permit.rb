@@ -8,9 +8,11 @@ module RuboCop
         RESTRICT_ON_SEND = %i[permit permit!].freeze
 
         def on_send(node)
-          return add_offense(node.loc.selector, message: MSG_PERMIT_ALL) if node.method?(:permit!)
-
-          open_hash_pairs(node).each { |pair| add_offense(pair, message: MSG_OPEN_HASH) }
+          if node.method?(:permit!)
+            add_offense(node.loc.selector, message: MSG_PERMIT_ALL)
+          else
+            open_hash_pairs(node).each { |pair| add_offense(pair, message: MSG_OPEN_HASH) }
+          end
         end
         alias on_csend on_send
 

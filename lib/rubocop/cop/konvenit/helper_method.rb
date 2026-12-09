@@ -10,7 +10,7 @@ module RuboCop
         def on_send(node)
           return unless node.receiver.nil?
 
-          node.arguments.select(&:sym_type?).each do |argument|
+          helper_names(node).each do |argument|
             next if allowed_methods.include?(argument.value.to_s)
 
             add_offense(argument, message: format(MSG, name: argument.value))
@@ -18,6 +18,11 @@ module RuboCop
         end
 
         private
+
+        def helper_names(node)
+          node.arguments.flat_map { |argument| argument.array_type? ? argument.values : argument }
+              .select(&:sym_type?)
+        end
 
         def allowed_methods
           cop_config.fetch("AllowedMethods", [])

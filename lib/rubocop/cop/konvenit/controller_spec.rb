@@ -5,7 +5,7 @@ module RuboCop
       # reviewdog's added-lines filter reports it for new controller specs only.
       class ControllerSpec < Base
         MSG = "Cover the flow with a request or feature spec instead of a new controller spec.".freeze
-        CONTROLLER_SPEC = %r{(\A|/)spec/controllers/}
+        CONTROLLER_SPEC = %r{(?:\A|/)spec/controllers/}
 
         def on_new_investigation
           return unless processed_source.file_path.to_s.match?(CONTROLLER_SPEC)

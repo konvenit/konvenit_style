@@ -20,4 +20,11 @@ RSpec.describe RuboCop::Cop::Konvenit::HelperMethod, :config do
       end
     RUBY
   end
+
+  it "registers an offense for helper methods in a symbol array" do
+    expect_offense(<<~RUBY)
+      helper_method %i[project_title current_user]
+                       ^^^^^^^^^^^^^ Move `project_title` into a presenter instead of a controller helper method.
+    RUBY
+  end
 end

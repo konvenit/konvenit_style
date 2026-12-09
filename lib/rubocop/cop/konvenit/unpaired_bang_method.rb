@@ -5,33 +5,36 @@ module RuboCop
       # same class. `AllowedMethods` lists framework methods that are overridden, such as `save!`.
       class UnpairedBangMethod < Base
         MSG = "Define `%<counterpart>s` as well, or drop the `!`: a bang marks the dangerous twin of a method.".freeze
+        BANG_METHOD = /\A\w+!\z/
 
         def on_def(node)
-          check(node, :def)
-        end
+          name = node.method_name.to_s
+          return unless name.match?(BANG_METHOD)
+          return if allowed_methods.include?(name)
 
-        def on_defs(node)
-          check(node, :defs)
-        end
-
-        private
-
-        def check(node, type)
-          return unless node.method_name.end_with?("!")
-          return if allowed_methods.include?(node.method_name.to_s)
-
-          counterpart = node.method_name.to_s.delete_suffix("!").to_sym
-          return if sibling_methods(node, type).include?(counterpart)
+          counterpart = name.delete_suffix("!").to_sym
+          return if sibling_methods(node).include?(counterpart)
 
           add_offense(node.loc.name, message: format(MSG, counterpart: counterpart))
         end
+        alias on_defs on_def
 
-        def sibling_methods(node, type)
-          scope = node.each_ancestor(:class, :module, :sclass).first
-          body = scope ? scope.body : processed_source.ast
-          statements = body&.begin_type? ? body.children : [body]
-          statements.select { |statement| statement.respond_to?(:type) && statement.type == type }
-                    .map(&:method_name)
+        private
+
+        # Methods of the same class and kind (instance or class method) as `node`, wherever they sit in it.
+        def sibling_methods(node)
+          scope = owner(node)
+          methods = (scope || processed_source.ast).each_node(:def, :defs)
+          methods.select { |other| owner(other) == scope && class_method?(other) == class_method?(node) }
+                 .map(&:method_name)
+        end
+
+        def owner(node)
+          node.each_ancestor(:class, :module).first
+        end
+
+        def class_method?(node)
+          node.defs_type? || node.each_ancestor(:sclass, :class, :module).first&.sclass_type? || false
         end
 
         def allowed_methods

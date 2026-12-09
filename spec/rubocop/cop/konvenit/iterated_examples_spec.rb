@@ -32,4 +32,14 @@ RSpec.describe RuboCop::Cop::Konvenit::IteratedExamples, :config do
       end
     RUBY
   end
+
+  it "registers an offense for a numbered block parameter loop" do
+    expect_offense(<<~'RUBY')
+      ROLES.each do
+      ^^^^^^^^^^ Write each example out instead of generating it in a loop.
+        it "accepts #{_1}" do
+        end
+      end
+    RUBY
+  end
 end

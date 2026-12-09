@@ -4,11 +4,13 @@ module RuboCop
       # Keeps `it` descriptions short enough to read in the spec output. `Max` is the longest allowed.
       class ExampleDescriptionLength < Base
         MSG = "Example description is too long. [%<length>d/%<max>d]".freeze
-        RESTRICT_ON_SEND = %i[it specify example scenario].freeze
+        include ExampleDescription
+
+        RESTRICT_ON_SEND = EXAMPLE_METHODS
 
         def on_send(node)
-          description = node.first_argument
-          return unless node.receiver.nil? && description&.type?(:str, :dstr)
+          description = example_description(node)
+          return unless description
 
           length = description_text(description).length
           return if length <= max

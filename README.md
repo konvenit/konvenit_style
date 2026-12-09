@@ -119,6 +119,7 @@ recognise, where `cast("flase")` returns `true`.
 ### Konvenit/DeliverNow
 
 `deliver_later` instead of `deliver_now` under `app/`, so a slow mail server never holds up a request.
+Jobs and workers are excluded: they already run outside the request.
 
 ### Konvenit/HelperMethod
 

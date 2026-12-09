@@ -32,4 +32,10 @@ RSpec.describe RuboCop::Cop::Konvenit::MemoizedFindBy, :config do
       end
     RUBY
   end
+
+  it "accepts find_by_sql which never returns nil" do
+    expect_no_offenses(<<~RUBY)
+      @rows ||= Supplier.find_by_sql(sql)
+    RUBY
+  end
 end
