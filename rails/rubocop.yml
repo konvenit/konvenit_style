@@ -474,6 +474,44 @@ Konvenit/UnrestrictedPermit:
 Konvenit/MemoizedFindBy:
   Enabled: true
 
+Konvenit/CacheExpiry:
+  Enabled: true
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/EnqueueInTransaction:
+  Enabled: true
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/MailerPathHelper:
+  Enabled: true
+  AllowedMethods:
+    - append_view_path
+    - prepend_view_path
+  Include:
+    - "app/mailers/**/*.rb"
+
+Konvenit/RepeatedRegexp:
+  Enabled: true
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/UnauthorizedController:
+  Enabled: false
+  AuthorizingMethods:
+    - authorize!
+    - authorize_resource
+    - load_and_authorize_resource
+    - skip_authorization_check
+  Include:
+    - "app/controllers/**/*.rb"
+
+Konvenit/UnsafeRedirect:
+  Enabled: true
+  Include:
+    - "app/controllers/**/*.rb"
+
 Konvenit/UnpairedBangMethod:
   Enabled: false
   AllowedMethods:

@@ -84,7 +84,7 @@ jobs:
           skip_install: true
           use_bundler: true
           rubocop_flags: >-
-            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Konvenit/UnpairedBangMethod,Konvenit/ConditionalExampleDescription,Konvenit/ControllerSpec,Konvenit/ExampleDescriptionLength,Konvenit/IteratedExamples,Konvenit/ModelCreateInSpec,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
+            --only Konvenit/CommentLength,Konvenit/TicketReferenceComment,Konvenit/TodoComment,Konvenit/HelperMethod,Konvenit/Sleep,Konvenit/UnrestrictedPermit,Konvenit/UnauthorizedController,Konvenit/UnpairedBangMethod,Konvenit/ConditionalExampleDescription,Konvenit/ControllerSpec,Konvenit/ExampleDescriptionLength,Konvenit/IteratedExamples,Konvenit/ModelCreateInSpec,Layout/LineLength,Metrics/MethodLength,Naming/PredicatePrefix,Rails/Date,Rails/HasManyOrHasOneDependent,Rails/PluckId,Rails/TimeZone,Style/GuardClause,Style/ImplicitRuntimeError,Style/OpenStructUse,Performance/CollectionLiteralInLoop,Performance/MapCompact,Performance/SelectMap,Performance/Sum,RSpec/AnyInstance,RSpec/ContextWording,RSpec/ExampleWording,RSpec/NamedSubject,RSpec/VerifiedDoubles,Capybara/RSpec/VisibilityMatcher
           only_changed: true
           reporter: github-pr-review
           filter_mode: added
@@ -148,6 +148,40 @@ excluded, they build parameters for tests. Runs on changed lines only.
 
 No `@x ||= find_by(...)`: `||=` runs the query again on every call while the record does not exist.
 Memoize with `return @x if defined?(@x)`.
+
+### Konvenit/CacheExpiry
+
+`Rails.cache.fetch` with a block and `Rails.cache.write` need `expires_in` or `expires_at`. Options passed
+as a variable are accepted, the cop cannot read them.
+
+### Konvenit/EnqueueInTransaction
+
+No `perform_later`, `perform_async` or `deliver_later` inside a `transaction` or `with_lock` block: the job
+can start before the commit. An `after_commit` block inside the transaction is fine. The cop does not see
+a transaction that a calling method opened.
+
+### Konvenit/MailerPathHelper
+
+`_url` helpers instead of `_path` in mailers: a mail has no host to resolve a relative path. Checks
+`app/mailers/` only, not the HAML templates. `AllowedMethods` lists methods that end in `_path` but build
+no link.
+
+### Konvenit/RepeatedRegexp
+
+A regex that appears twice in a file belongs in a constant. Interpolated regexes are ignored.
+
+### Konvenit/UnauthorizedController
+
+A controller with actions calls `authorize!`, `authorize_resource` or another of the `AuthorizingMethods`
+at least once; `web_access` alone only authenticates. Checks direct children of `ApplicationController`,
+because any other parent may authorize for them. It does not check each action: `check_authorization` does
+that at runtime. The offense sits on the class name, so the changed lines workflow reports it for new
+controllers only.
+
+### Konvenit/UnsafeRedirect
+
+No `redirect_to` with `params`, the referer or a URL from the session: wrap it in `url_from`. A target
+passed through another method, such as `merge_params(params[:url])`, is not reported.
 
 ### Konvenit/UnpairedBangMethod
 

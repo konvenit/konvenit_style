@@ -120,6 +120,80 @@ RSpec.describe "Konvenit rules" do
     RUBY
   end
 
+  it "Konvenit/CacheExpiry gives every cache entry an expiry" do
+    expect(<<~RUBY).to violate("Konvenit/CacheExpiry")
+      Rails.cache.fetch("ranking") { rank }
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Konvenit/CacheExpiry")
+      Rails.cache.fetch("ranking", expires_in: 1.hour) { rank }
+    RUBY
+  end
+
+  it "Konvenit/EnqueueInTransaction enqueues jobs after the transaction" do
+    expect(<<~RUBY).to violate("Konvenit/EnqueueInTransaction")
+      Booking.transaction do
+        booking.save!
+        BookingJob.perform_later(booking.id)
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Konvenit/EnqueueInTransaction")
+      Booking.transaction { booking.save! }
+      BookingJob.perform_later(booking.id)
+    RUBY
+  end
+
+  it "Konvenit/MailerPathHelper links with url helpers in mailers" do
+    expect(<<~RUBY).to violate("Konvenit/MailerPathHelper").in_file("app/mailers/booking_mailer.rb")
+      @link = booking_path(booking)
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Konvenit/MailerPathHelper").in_file("app/mailers/booking_mailer.rb")
+      prepend_view_path "app/views/mails"
+      @link = booking_url(booking)
+    RUBY
+  end
+
+  it "Konvenit/RepeatedRegexp extracts a repeated regex to a constant" do
+    expect(<<~'RUBY').to violate("Konvenit/RepeatedRegexp")
+      zip.match?(/\A\d{5}\z/)
+      other_zip.match?(/\A\d{5}\z/)
+    RUBY
+
+    expect(<<~'RUBY').not_to violate("Konvenit/RepeatedRegexp")
+      ZIP = /\A\d{5}\z/
+      zip.match?(ZIP)
+      other_zip.match?(ZIP)
+    RUBY
+  end
+
+  it "Konvenit/UnauthorizedController authorizes in every controller" do
+    expect(<<~RUBY).to violate("Konvenit/UnauthorizedController").in_file("app/controllers/bookings_controller.rb")
+      class BookingsController < ApplicationController
+        def index; end
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Konvenit/UnauthorizedController").in_file("app/controllers/bookings_controller.rb")
+      class BookingsController < ApplicationController
+        authorize_resource :booking
+
+        def index; end
+      end
+    RUBY
+  end
+
+  it "Konvenit/UnsafeRedirect checks a redirect target with url_from" do
+    expect(<<~RUBY).to violate("Konvenit/UnsafeRedirect").in_file("app/controllers/bookings_controller.rb")
+      redirect_to params[:return_to]
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Konvenit/UnsafeRedirect").in_file("app/controllers/bookings_controller.rb")
+      redirect_to url_from(params[:return_to]) || root_path
+    RUBY
+  end
+
   it "Konvenit/UnpairedBangMethod needs a counterpart for a bang method" do
     expect(<<~RUBY).to violate("Konvenit/UnpairedBangMethod")
       class Booking
