@@ -54,6 +54,9 @@ bump. A cop goes one of two ways:
 Measure first: run the cop against katalysator and put the offense count in the pull request. As a
 rule of thumb, up to about 30 offenses goes to every file.
 
+Every cop in `rails/rubocop.yml` has an example in `spec/rails/rules/`: code that breaks the rule and code
+that follows it, checked with the settings from that file. A cop without an example fails the specs.
+
 ### Changed lines workflow
 
 Add this workflow to your app. When a cop is added to the changed lines group in `rails/rubocop.yml`,

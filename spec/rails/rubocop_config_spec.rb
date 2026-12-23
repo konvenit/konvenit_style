@@ -22,4 +22,13 @@ RSpec.describe "rails/rubocop.yml" do
 
     expect(YAML.load_file(config_path).keys).to include(*cops)
   end
+
+  it "has an example in spec/rails/rules for every cop" do
+    cops = YAML.load_file(config_path).keys - %w[plugins require AllCops]
+    examples = Dir[File.expand_path("rules/*_spec.rb", __dir__)].flat_map do |file|
+      File.read(file).scan(/^  it "(\S+)/).flatten
+    end
+
+    expect(examples).to match_array(cops)
+  end
 end
