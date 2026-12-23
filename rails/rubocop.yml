@@ -41,7 +41,6 @@ Konvenit/CommentLength:
 # Checked on changed lines only, see "Changed lines" at the end of this file.
 Layout/LineLength:
   Enabled: false
-  Max: 120
 
 Layout/HashAlignment:
   # http://www.rubydoc.info/gems/rubocop/RuboCop/Cop/Layout/AlignHash
