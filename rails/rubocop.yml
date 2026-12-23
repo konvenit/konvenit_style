@@ -38,7 +38,7 @@ Konvenit/CommentLength:
   Enabled: false
   Max: 2
 
-# NO MORE LINELENGTH CHECKING
+# Checked on changed lines only, see "Changed lines" at the end of this file.
 Layout/LineLength:
   Enabled: false
 
@@ -222,6 +222,7 @@ Performance/BindCall:
 
 Performance/FlatMap:
   Enabled: true
+  EnabledForFlattenWithoutParams: true
 
 Performance/RedundantMerge:
   Enabled: true
@@ -246,3 +247,536 @@ Performance/DeleteSuffix:
 
 RSpec/Focus:
   Enabled: true
+
+# Checked in every file.
+
+# Initializers run while the app boots, so they read ENV directly.
+Rails/EnvironmentVariableAccess:
+  Enabled: true
+  Include:
+    - "**/app/**/*.rb"
+    - "**/lib/**/*.rb"
+
+Rails/HttpStatus:
+  Enabled: true
+
+Rails/Output:
+  Enabled: true
+
+Rails/OutputSafety:
+  Enabled: true
+
+Rails/ThreeStateBooleanColumn:
+  Enabled: true
+
+Rails/WhereNotWithMultipleConditions:
+  Enabled: true
+
+Capybara/RSpec/CurrentPathExpectation:
+  Enabled: true
+
+Performance/BlockGivenWithExplicitBlock:
+  Enabled: true
+
+Performance/Caller:
+  Enabled: true
+
+Performance/CompareWithBlock:
+  Enabled: true
+
+Performance/ConstantRegexp:
+  Enabled: true
+
+Performance/DoubleStartEndWith:
+  Enabled: true
+
+Performance/RedundantBlockCall:
+  Enabled: true
+
+Performance/RegexpMatch:
+  Enabled: true
+
+Performance/StringInclude:
+  Enabled: true
+
+Style/RedundantSort:
+  Enabled: true
+
+Rails/EnumHash:
+  Enabled: true
+
+Rails/EnumSyntax:
+  Enabled: true
+
+Rails/FindEach:
+  Enabled: true
+
+Rails/Inquiry:
+  Enabled: true
+
+Rails/LexicallyScopedActionFilter:
+  Enabled: true
+
+Rails/Pick:
+  Enabled: true
+
+Rails/RakeEnvironment:
+  Enabled: true
+
+Rails/ReversibleMigration:
+  Enabled: true
+
+Rails/SafeNavigation:
+  Enabled: true
+
+Rails/UniqueValidationWithoutIndex:
+  Enabled: true
+
+Rails/WhereMissing:
+  Enabled: true
+
+Rails/WhereNot:
+  Enabled: true
+
+Rails/WhereRange:
+  Enabled: true
+
+RSpec/BeforeAfterAll:
+  Enabled: true
+
+Security/MarshalLoad:
+  Enabled: true
+
+Security/Open:
+  Enabled: true
+
+Style/BlockComments:
+  Enabled: true
+
+Style/ClassVars:
+  Enabled: true
+
+Style/NestedTernaryOperator:
+  Enabled: true
+
+Style/UnlessElse:
+  Enabled: true
+
+Capybara/RedundantWithinFind:
+  Enabled: true
+
+Capybara/SpecificActions:
+  Enabled: true
+
+Lint/SuppressedException:
+  Enabled: true
+
+Metrics/ParameterLists:
+  Enabled: true
+  Max: 4
+  CountKeywordArgs: false
+
+RSpec/Be:
+  Enabled: true
+
+RSpec/EmptyLineAfterExample:
+  Enabled: true
+
+RSpec/HooksBeforeExamples:
+  Enabled: true
+
+Rails/ApplicationJob:
+  Enabled: true
+
+Rails/ApplicationMailer:
+  Enabled: true
+
+Rails/ApplicationRecord:
+  Enabled: true
+
+Rails/FilePath:
+  Enabled: true
+
+Rails/MailerName:
+  Enabled: true
+
+Rails/MatchRoute:
+  Enabled: true
+
+Rails/NotNullColumn:
+  Enabled: true
+
+Rails/SquishedSQLHeredocs:
+  Enabled: true
+
+Rails/Validation:
+  Enabled: true
+
+Style/CaseLikeIf:
+  Enabled: true
+
+Style/ClassMethodsDefinitions:
+  Enabled: true
+
+Style/EachWithObject:
+  Enabled: true
+
+Style/MultilineTernaryOperator:
+  Enabled: true
+
+Style/ParallelAssignment:
+  Enabled: true
+
+Style/PreferredHashMethods:
+  Enabled: true
+
+# Changed lines: too many offenses in existing code to enable everywhere.
+# Each app's reviewdog workflow runs them with --only on the lines a pull request adds (see README).
+
+Metrics/MethodLength:
+  Enabled: false
+  Max: 10
+
+Naming/PredicatePrefix:
+  Enabled: false
+  NamePrefix:
+    - is_
+    - does_
+    - can_
+  ForbiddenPrefixes:
+    - is_
+    - does_
+    - can_
+
+Rails/Date:
+  Enabled: false
+
+Rails/HasManyOrHasOneDependent:
+  Enabled: false
+
+Rails/PluckId:
+  Enabled: false
+
+Rails/TimeZone:
+  Enabled: false
+
+Style/GuardClause:
+  Enabled: false
+
+Style/ImplicitRuntimeError:
+  Enabled: false
+
+Style/OpenStructUse:
+  Enabled: false
+
+Performance/CollectionLiteralInLoop:
+  Enabled: false
+
+Performance/MapCompact:
+  Enabled: false
+
+Performance/SelectMap:
+  Enabled: false
+
+Performance/Sum:
+  Enabled: false
+
+RSpec/AnyInstance:
+  Enabled: false
+
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/ExampleWording:
+  Enabled: false
+
+RSpec/NamedSubject:
+  Enabled: false
+
+RSpec/VerifiedDoubles:
+  Enabled: false
+
+Capybara/RSpec/VisibilityMatcher:
+  Enabled: false
+
+Capybara/RSpec/HaveSelector:
+  Enabled: false
+
+Capybara/RSpec/NegationMatcher:
+  Enabled: false
+
+Capybara/RSpec/SpecificMatcher:
+  Enabled: false
+
+Capybara/SpecificFinders:
+  Enabled: false
+
+Layout/ClassStructure:
+  Enabled: false
+  Categories:
+    module_inclusion:
+      - extend
+      - include
+      - prepend
+    attribute_macros:
+      - attr_accessor
+      - attr_reader
+      - attr_writer
+  ExpectedOrder:
+    - constants
+    - module_inclusion
+    - attribute_macros
+    - public_class_methods
+    - initializer
+    - public_methods
+    - protected_methods
+    - private_methods
+
+Lint/UnusedBlockArgument:
+  Enabled: false
+
+Lint/UnusedMethodArgument:
+  Enabled: false
+  AllowUnusedKeywordArguments: true
+
+Metrics/ClassLength:
+  Enabled: false
+  Max: 100
+
+Naming/AccessorMethodName:
+  Enabled: false
+
+RSpec/EmptyLineAfterExampleGroup:
+  Enabled: false
+
+RSpec/EmptyLineAfterFinalLet:
+  Enabled: false
+
+RSpec/EmptyLineAfterHook:
+  Enabled: false
+
+RSpec/EmptyLineAfterSubject:
+  Enabled: false
+
+RSpec/HookArgument:
+  Enabled: false
+
+RSpec/InstanceVariable:
+  Enabled: false
+
+RSpec/LeadingSubject:
+  Enabled: false
+
+RSpec/LeakyConstantDeclaration:
+  Enabled: false
+
+RSpec/LetBeforeExamples:
+  Enabled: false
+
+RSpec/MultipleExpectations:
+  Enabled: false
+
+RSpec/PredicateMatcher:
+  Enabled: false
+  Strict: false
+
+RSpec/ScatteredLet:
+  Enabled: false
+
+RSpec/SubjectStub:
+  Enabled: false
+
+Rails/HasAndBelongsToMany:
+  Enabled: false
+
+Rails/InverseOf:
+  Enabled: false
+
+Rails/NegateInclude:
+  Enabled: false
+
+Rails/OrderById:
+  Enabled: false
+
+Rails/ReadWriteAttribute:
+  Enabled: false
+
+Rails/SaveBang:
+  Enabled: false
+  AllowedReceivers:
+    - FactoryBot
+    - Tempfile
+
+Rails/StrongParametersExpect:
+  Enabled: false
+
+Style/ArrayFirstLast:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+
+Style/CollectionMethods:
+  Enabled: false
+
+Style/MutableConstant:
+  Enabled: false
+
+Style/OptionHash:
+  Enabled: false
+  SuspiciousParamNames:
+    - options
+    - opts
+
+Style/RedundantSelf:
+  Enabled: false
+
+Style/RescueModifier:
+  Enabled: false
+
+Style/RescueStandardError:
+  Enabled: false
+
+Style/Send:
+  Enabled: false
+
+Style/StringConcatenation:
+  Enabled: false
+
+Style/SymbolArray:
+  Enabled: false
+
+Style/TrailingCommaInArrayLiteral:
+  Enabled: false
+  EnforcedStyleForMultiline: comma
+
+Style/TrailingCommaInHashLiteral:
+  Enabled: false
+  EnforcedStyleForMultiline: comma
+
+Style/WordArray:
+  Enabled: false
+
+Konvenit/TicketReferenceComment:
+  Enabled: false
+  Pattern: "\\bMP-\\d+\\b"
+
+Konvenit/TodoComment:
+  Enabled: false
+
+Konvenit/BooleanCast:
+  Enabled: true
+
+Konvenit/DeliverNow:
+  Enabled: true
+  Include:
+    - "app/**/*.rb"
+  Exclude:
+    - "app/jobs/**/*.rb"
+    - "app/workers/**/*.rb"
+
+Konvenit/HelperMethod:
+  Enabled: false
+  AllowedMethods:
+    - current_user
+  Include:
+    - "app/controllers/**/*.rb"
+
+Konvenit/Sleep:
+  Enabled: false
+  Include:
+    - "app/jobs/**/*.rb"
+    - "app/workers/**/*.rb"
+    - "spec/**/*.rb"
+
+Konvenit/StartsWithAlias:
+  Enabled: true
+
+Konvenit/UnrestrictedPermit:
+  Enabled: false
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/MemoizedFindBy:
+  Enabled: true
+
+Konvenit/CacheExpiry:
+  Enabled: true
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/EnqueueInTransaction:
+  Enabled: true
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/MailerPathHelper:
+  Enabled: true
+  AllowedMethods:
+    - append_view_path
+    - prepend_view_path
+  Include:
+    - "app/mailers/**/*.rb"
+
+Konvenit/RepeatedRegexp:
+  Enabled: true
+  Exclude:
+    - "spec/**/*"
+
+Konvenit/UnauthorizedController:
+  Enabled: false
+  AuthorizingMethods:
+    - authorize!
+    - authorize_resource
+    - load_and_authorize_resource
+    - skip_authorization_check
+  Include:
+    - "app/controllers/**/*.rb"
+
+Konvenit/UnsafeRedirect:
+  Enabled: true
+  Include:
+    - "app/controllers/**/*.rb"
+
+Konvenit/UnpairedBangMethod:
+  Enabled: false
+  AllowedMethods:
+    - create!
+    - destroy!
+    - reload!
+    - save!
+    - update!
+    - validate!
+
+Konvenit/ConditionalExampleDescription:
+  Enabled: false
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/ControllerSpec:
+  Enabled: false
+
+Konvenit/ExampleDescriptionLength:
+  Enabled: false
+  Max: 60
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/IteratedExamples:
+  Enabled: false
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/ModelCreateInSpec:
+  Enabled: false
+  AllowedReceivers:
+    - ActionDispatch::TestRequest
+    - FactoryBot
+    - Tempfile
+  Include:
+    - "spec/**/*_spec.rb"
+
+Konvenit/TimeStub:
+  Enabled: true
+  Include:
+    - "spec/**/*.rb"

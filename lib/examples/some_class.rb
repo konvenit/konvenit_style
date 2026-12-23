@@ -216,8 +216,8 @@ class OfferAcceptance < ApplicationRecord
       ignored_hours: %w[                7:30 7:35 7:36 12:00 15:19 ]
     }
 
-    puts queue_one
-    puts queue_two
+    Rails.logger.info queue_one
+    Rails.logger.info queue_two
   end
 
   def a_very_long_line
