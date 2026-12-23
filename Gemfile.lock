@@ -4,7 +4,7 @@ PATH
     konvenit_style (1.19.0)
       ostruct
       rubocop (~> 1.93)
-      rubocop-capybara (~> 2.23)
+      rubocop-capybara (~> 3.1)
       rubocop-checkstyle_formatter
       rubocop-factory_bot (~> 2.28)
       rubocop-performance (~> 1.24)
@@ -72,9 +72,9 @@ GEM
       parser (>= 3.3.7.2)
       prism (>= 1.7)
       racc
-    rubocop-capybara (2.23.0)
+    rubocop-capybara (3.1.0)
       lint_roller (~> 1.1)
-      rubocop (~> 1.81)
+      rubocop (~> 1.89)
     rubocop-checkstyle_formatter (0.6.0)
       rubocop (>= 1.14.0)
     rubocop-factory_bot (2.28.0)
