@@ -3,7 +3,7 @@ PATH
   specs:
     konvenit_style (1.19.0)
       ostruct
-      rubocop (~> 1.76)
+      rubocop (~> 1.93)
       rubocop-capybara (~> 2.23)
       rubocop-checkstyle_formatter
       rubocop-factory_bot (~> 2.28)

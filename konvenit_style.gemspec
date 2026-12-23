@@ -29,7 +29,7 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "rubocop", "~> 1.76"
+  spec.add_dependency "rubocop", "~> 1.93"
   spec.add_dependency "rubocop-checkstyle_formatter"
   spec.add_dependency "rubocop-capybara", "~> 2.23"
   spec.add_dependency "rubocop-factory_bot", "~> 2.28"
