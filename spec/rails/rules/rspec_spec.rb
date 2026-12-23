@@ -112,4 +112,14 @@ RSpec.describe "RSpec and Capybara rules" do
       end
     RUBY
   end
+
+  it "RSpec/BeforeAfterAll avoids hooks that share state between examples" do
+    expect(<<~RUBY).to violate("RSpec/BeforeAfterAll").in_file(path)
+      before(:context) { create(:booking) }
+    RUBY
+
+    expect(<<~RUBY).not_to violate("RSpec/BeforeAfterAll").in_file(path)
+      before { create(:booking) }
+    RUBY
+  end
 end

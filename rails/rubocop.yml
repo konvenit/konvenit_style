@@ -222,6 +222,7 @@ Performance/BindCall:
 
 Performance/FlatMap:
   Enabled: true
+  EnabledForFlattenWithoutParams: true
 
 Performance/RedundantMerge:
   Enabled: true
@@ -249,8 +250,12 @@ RSpec/Focus:
 
 # Checked in every file.
 
+# Initializers run while the app boots, so they read ENV directly.
 Rails/EnvironmentVariableAccess:
   Enabled: true
+  Include:
+    - "**/app/**/*.rb"
+    - "**/lib/**/*.rb"
 
 Rails/HttpStatus:
   Enabled: true
@@ -295,6 +300,66 @@ Performance/StringInclude:
   Enabled: true
 
 Style/RedundantSort:
+  Enabled: true
+
+Rails/EnumHash:
+  Enabled: true
+
+Rails/EnumSyntax:
+  Enabled: true
+
+Rails/FindEach:
+  Enabled: true
+
+Rails/Inquiry:
+  Enabled: true
+
+Rails/LexicallyScopedActionFilter:
+  Enabled: true
+
+Rails/Pick:
+  Enabled: true
+
+Rails/RakeEnvironment:
+  Enabled: true
+
+Rails/ReversibleMigration:
+  Enabled: true
+
+Rails/SafeNavigation:
+  Enabled: true
+
+Rails/UniqueValidationWithoutIndex:
+  Enabled: true
+
+Rails/WhereMissing:
+  Enabled: true
+
+Rails/WhereNot:
+  Enabled: true
+
+Rails/WhereRange:
+  Enabled: true
+
+RSpec/BeforeAfterAll:
+  Enabled: true
+
+Security/MarshalLoad:
+  Enabled: true
+
+Security/Open:
+  Enabled: true
+
+Style/BlockComments:
+  Enabled: true
+
+Style/ClassVars:
+  Enabled: true
+
+Style/NestedTernaryOperator:
+  Enabled: true
+
+Style/UnlessElse:
   Enabled: true
 
 # Changed lines: too many offenses in existing code to enable everywhere.

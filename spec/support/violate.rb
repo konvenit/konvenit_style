@@ -10,7 +10,8 @@ module RuleCheck
 
   def self.config_enabling(cop_name)
     settings = shared_config[cop_name].merge("Enabled" => true)
-    RuboCop::Config.new(shared_config.to_h.merge(cop_name => settings), CONFIG_PATH)
+    all_cops = shared_config["AllCops"].merge("TargetRailsVersion" => 8.1)
+    RuboCop::Config.new(shared_config.to_h.merge("AllCops" => all_cops, cop_name => settings), CONFIG_PATH)
   end
 
   def self.offenses(cop_name, code, path)

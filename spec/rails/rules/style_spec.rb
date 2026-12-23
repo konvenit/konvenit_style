@@ -219,4 +219,58 @@ RSpec.describe "Style, naming and metrics rules" do
     expect("def total\n#{"  add\n" * 11}end\n").to violate("Metrics/MethodLength")
     expect("def total\n#{"  add\n" * 10}end\n").not_to violate("Metrics/MethodLength")
   end
+
+  it "Style/BlockComments avoids block comments" do
+    expect(<<~RUBY).to violate("Style/BlockComments")
+      =begin
+      net total
+      =end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Style/BlockComments")
+      # net total
+    RUBY
+  end
+
+  it "Style/ClassVars avoids class variables" do
+    expect(<<~RUBY).to violate("Style/ClassVars")
+      class Booking
+        @@limit = 1
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Style/ClassVars")
+      class Booking
+        LIMIT = 1
+      end
+    RUBY
+  end
+
+  it "Style/UnlessElse allows no unless with else" do
+    expect(<<~RUBY).to violate("Style/UnlessElse")
+      unless paid
+        remind
+      else
+        thank
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Style/UnlessElse")
+      if paid
+        thank
+      else
+        remind
+      end
+    RUBY
+  end
+
+  it "Style/NestedTernaryOperator nests no ternaries" do
+    expect(<<~RUBY).to violate("Style/NestedTernaryOperator")
+      paid ? 1 : (open ? 2 : 3)
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Style/NestedTernaryOperator")
+      paid ? 1 : 2
+    RUBY
+  end
 end

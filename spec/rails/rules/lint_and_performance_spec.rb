@@ -1,6 +1,6 @@
 require "spec_helper"
 
-RSpec.describe "Lint and performance rules" do
+RSpec.describe "Lint, security and performance rules" do
   it "Lint/AmbiguousOperator requires parentheses around a splat argument" do
     expect(<<~RUBY).to violate("Lint/AmbiguousOperator")
       notify *users
@@ -93,9 +93,13 @@ RSpec.describe "Lint and performance rules" do
     RUBY
   end
 
-  it "Performance/FlatMap prefers flat_map over map with flatten(1)" do
+  it "Performance/FlatMap prefers flat_map over map with flatten" do
     expect(<<~RUBY).to violate("Performance/FlatMap")
       orders.map { |order| order.items }.flatten(1)
+    RUBY
+
+    expect(<<~RUBY).to violate("Performance/FlatMap")
+      orders.map { |order| order.items }.flatten
     RUBY
 
     expect(<<~RUBY).not_to violate("Performance/FlatMap")
@@ -307,6 +311,26 @@ RSpec.describe "Lint and performance rules" do
 
     expect(<<~RUBY).not_to violate("Performance/Sum")
       totals.sum
+    RUBY
+  end
+
+  it "Security/MarshalLoad avoids Marshal.load" do
+    expect(<<~RUBY).to violate("Security/MarshalLoad")
+      Marshal.load(payload)
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Security/MarshalLoad")
+      JSON.parse(payload)
+    RUBY
+  end
+
+  it "Security/Open avoids Kernel#open with a variable" do
+    expect(<<~RUBY).to violate("Security/Open")
+      open(path)
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Security/Open")
+      File.open(path)
     RUBY
   end
 end
