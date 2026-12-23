@@ -336,4 +336,32 @@ RSpec.describe "Layout rules" do
     expect("total = 1  \n").to violate("Layout/TrailingWhitespace")
     expect("total = 1\n").not_to violate("Layout/TrailingWhitespace")
   end
+
+  it "Layout/ClassStructure puts constants first and class methods before instance methods" do
+    expect(<<~RUBY).to violate("Layout/ClassStructure")
+      class Booking
+        include Trackable
+        STATES = %w[open paid].freeze
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Layout/ClassStructure")
+      class Booking
+        STATES = %w[open paid].freeze
+        include Trackable
+        attr_reader :city
+
+        def self.recent; end
+
+        def initialize; end
+
+        def confirm; end
+      end
+    RUBY
+  end
+
+  it "Metrics/ClassLength limits a class to 100 lines" do
+    expect("class Booking\n#{"  city\n" * 101}end\n").to violate("Metrics/ClassLength")
+    expect("class Booking\n#{"  city\n" * 100}end\n").not_to violate("Metrics/ClassLength")
+  end
 end

@@ -282,4 +282,213 @@ RSpec.describe "Rails rules" do
   ensure
     RuboCop::Rails::SchemaLoader.reset!
   end
+
+  it "Rails/ApplicationJob inherits jobs from ApplicationJob" do
+    expect(<<~RUBY).to violate("Rails/ApplicationJob")
+      class BookingJob < ActiveJob::Base
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/ApplicationJob")
+      class BookingJob < ApplicationJob
+      end
+    RUBY
+  end
+
+  it "Rails/ApplicationMailer inherits mailers from ApplicationMailer" do
+    expect(<<~RUBY).to violate("Rails/ApplicationMailer")
+      class BookingMailer < ActionMailer::Base
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/ApplicationMailer")
+      class BookingMailer < ApplicationMailer
+      end
+    RUBY
+  end
+
+  it "Rails/ApplicationRecord inherits models from ApplicationRecord" do
+    expect(<<~RUBY).to violate("Rails/ApplicationRecord")
+      class Booking < ActiveRecord::Base
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/ApplicationRecord")
+      class Booking < ApplicationRecord
+      end
+    RUBY
+  end
+
+  it "Rails/FilePath joins paths on Rails.root" do
+    expect(<<~RUBY).to violate("Rails/FilePath")
+      File.join(Rails.root, "spec", "users.csv")
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/FilePath")
+      Rails.root.join("spec/users.csv")
+    RUBY
+  end
+
+  it "Rails/HasAndBelongsToMany prefers has_many through" do
+    expect(<<~RUBY).to violate("Rails/HasAndBelongsToMany")
+      class Booking < ApplicationRecord
+        has_and_belongs_to_many :rooms
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/HasAndBelongsToMany")
+      class Booking < ApplicationRecord
+        has_many :rooms, through: :room_bookings
+      end
+    RUBY
+  end
+
+  it "Rails/InverseOf names the inverse where Rails cannot infer it" do
+    expect(<<~RUBY).to violate("Rails/InverseOf")
+      class Booking < ApplicationRecord
+        has_many :rooms, foreign_key: :stay_id
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/InverseOf")
+      class Booking < ApplicationRecord
+        has_many :rooms, foreign_key: :stay_id, inverse_of: :stay
+      end
+    RUBY
+  end
+
+  it "Rails/MailerName ends a mailer name with Mailer" do
+    expect(<<~RUBY).to violate("Rails/MailerName").in_file("app/mailers/booking_mailer.rb")
+      class Booking < ApplicationMailer
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/MailerName").in_file("app/mailers/booking_mailer.rb")
+      class BookingMailer < ApplicationMailer
+      end
+    RUBY
+  end
+
+  it "Rails/MatchRoute uses match only for several HTTP methods" do
+    expect(<<~RUBY).to violate("Rails/MatchRoute").in_file("config/routes.rb")
+      Rails.application.routes.draw do
+        match "bookings", to: "bookings#index", via: :get
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/MatchRoute").in_file("config/routes.rb")
+      Rails.application.routes.draw do
+        get "bookings", to: "bookings#index"
+        match "bookings", to: "bookings#index", via: %i[get post]
+      end
+    RUBY
+  end
+
+  it "Rails/NegateInclude prefers exclude? over a negated include?" do
+    expect(<<~RUBY).to violate("Rails/NegateInclude")
+      !cities.include?("Berlin")
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/NegateInclude")
+      cities.exclude?("Berlin")
+    RUBY
+  end
+
+  it "Rails/NotNullColumn adds a required column in steps" do
+    expect(<<~RUBY).to violate("Rails/NotNullColumn").in_file("db/migrate/20250101000000_add_city.rb")
+      class AddCity < ActiveRecord::Migration[8.1]
+        def change
+          add_column :bookings, :city, :string, null: false
+        end
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/NotNullColumn").in_file("db/migrate/20250101000000_add_city.rb")
+      class AddCity < ActiveRecord::Migration[8.1]
+        def change
+          add_column :bookings, :city, :string
+        end
+      end
+    RUBY
+  end
+
+  it "Rails/OrderById orders by a date instead of the id" do
+    expect(<<~RUBY).to violate("Rails/OrderById")
+      Booking.order(:id)
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/OrderById")
+      Booking.order(:created_at)
+    RUBY
+  end
+
+  it "Rails/ReadWriteAttribute prefers self[] over read_attribute" do
+    expect(<<~RUBY).to violate("Rails/ReadWriteAttribute")
+      class Booking < ApplicationRecord
+        def label
+          read_attribute(:city)
+        end
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/ReadWriteAttribute")
+      class Booking < ApplicationRecord
+        def label
+          self[:city]
+        end
+      end
+    RUBY
+  end
+
+  it "Rails/SaveBang saves with a bang or checks the result" do
+    expect(<<~RUBY).to violate("Rails/SaveBang")
+      def confirm
+        booking.save
+        notify
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/SaveBang")
+      def confirm
+        booking.save!
+        notify if booking.save
+        Tempfile.create("offer")
+        notify
+      end
+    RUBY
+  end
+
+  it "Rails/SquishedSQLHeredocs squishes SQL heredocs" do
+    expect(<<~RUBY).to violate("Rails/SquishedSQLHeredocs")
+      Booking.find_by_sql(<<~SQL)
+        SELECT * FROM bookings
+      SQL
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/SquishedSQLHeredocs")
+      Booking.find_by_sql(<<~SQL.squish)
+        SELECT * FROM bookings
+      SQL
+    RUBY
+  end
+
+  it "Rails/StrongParametersExpect prefers params.expect" do
+    expect(<<~RUBY).to violate("Rails/StrongParametersExpect").in_file("app/controllers/bookings_controller.rb")
+      params.require(:booking).permit(:city)
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/StrongParametersExpect").in_file("app/controllers/bookings_controller.rb")
+      params.expect(booking: [:city])
+    RUBY
+  end
+
+  it "Rails/Validation prefers validates over validates_presence_of" do
+    expect(<<~RUBY).to violate("Rails/Validation")
+      validates_presence_of :city
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Rails/Validation")
+      validates :city, presence: true
+    RUBY
+  end
 end

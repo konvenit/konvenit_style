@@ -333,4 +333,49 @@ RSpec.describe "Lint, security and performance rules" do
       File.open(path)
     RUBY
   end
+
+  it "Lint/SuppressedException swallows no exception silently" do
+    expect(<<~RUBY).to violate("Lint/SuppressedException")
+      begin
+        charge
+      rescue PaymentError
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Lint/SuppressedException")
+      begin
+        charge
+      rescue PaymentError => e
+        report(e)
+      end
+    RUBY
+  end
+
+  it "Lint/UnusedBlockArgument marks unused block arguments with an underscore" do
+    expect(<<~RUBY).to violate("Lint/UnusedBlockArgument")
+      rooms.each { |id, room| book(room) }
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Lint/UnusedBlockArgument")
+      rooms.each { |_id, room| book(room) }
+    RUBY
+  end
+
+  it "Lint/UnusedMethodArgument marks unused method arguments with an underscore" do
+    expect(<<~RUBY).to violate("Lint/UnusedMethodArgument")
+      def label(city)
+        "Hotel"
+      end
+    RUBY
+
+    expect(<<~RUBY).not_to violate("Lint/UnusedMethodArgument")
+      def label(_city)
+        "Hotel"
+      end
+
+      def price(currency:)
+        1
+      end
+    RUBY
+  end
 end

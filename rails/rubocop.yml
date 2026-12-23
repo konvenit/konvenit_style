@@ -362,6 +362,74 @@ Style/NestedTernaryOperator:
 Style/UnlessElse:
   Enabled: true
 
+Capybara/RedundantWithinFind:
+  Enabled: true
+
+Capybara/SpecificActions:
+  Enabled: true
+
+Lint/SuppressedException:
+  Enabled: true
+
+Metrics/ParameterLists:
+  Enabled: true
+  Max: 4
+  CountKeywordArgs: false
+
+RSpec/Be:
+  Enabled: true
+
+RSpec/EmptyLineAfterExample:
+  Enabled: true
+
+RSpec/HooksBeforeExamples:
+  Enabled: true
+
+Rails/ApplicationJob:
+  Enabled: true
+
+Rails/ApplicationMailer:
+  Enabled: true
+
+Rails/ApplicationRecord:
+  Enabled: true
+
+Rails/FilePath:
+  Enabled: true
+
+Rails/MailerName:
+  Enabled: true
+
+Rails/MatchRoute:
+  Enabled: true
+
+Rails/NotNullColumn:
+  Enabled: true
+
+Rails/SquishedSQLHeredocs:
+  Enabled: true
+
+Rails/Validation:
+  Enabled: true
+
+Style/CaseLikeIf:
+  Enabled: true
+
+Style/ClassMethodsDefinitions:
+  Enabled: true
+
+Style/EachWithObject:
+  Enabled: true
+
+Style/MultilineTernaryOperator:
+  Enabled: true
+
+Style/ParallelAssignment:
+  Enabled: true
+
+Style/PreferredHashMethods:
+  Enabled: true
+
 # Changed lines: too many offenses in existing code to enable everywhere.
 # Each app's reviewdog workflow runs them with --only on the lines a pull request adds (see README).
 
@@ -429,6 +497,164 @@ RSpec/VerifiedDoubles:
   Enabled: false
 
 Capybara/RSpec/VisibilityMatcher:
+  Enabled: false
+
+Capybara/RSpec/HaveSelector:
+  Enabled: false
+
+Capybara/RSpec/NegationMatcher:
+  Enabled: false
+
+Capybara/RSpec/SpecificMatcher:
+  Enabled: false
+
+Capybara/SpecificFinders:
+  Enabled: false
+
+Layout/ClassStructure:
+  Enabled: false
+  Categories:
+    module_inclusion:
+      - extend
+      - include
+      - prepend
+    attribute_macros:
+      - attr_accessor
+      - attr_reader
+      - attr_writer
+  ExpectedOrder:
+    - constants
+    - module_inclusion
+    - attribute_macros
+    - public_class_methods
+    - initializer
+    - public_methods
+    - protected_methods
+    - private_methods
+
+Lint/UnusedBlockArgument:
+  Enabled: false
+
+Lint/UnusedMethodArgument:
+  Enabled: false
+  AllowUnusedKeywordArguments: true
+
+Metrics/ClassLength:
+  Enabled: false
+  Max: 100
+
+Naming/AccessorMethodName:
+  Enabled: false
+
+RSpec/EmptyLineAfterExampleGroup:
+  Enabled: false
+
+RSpec/EmptyLineAfterFinalLet:
+  Enabled: false
+
+RSpec/EmptyLineAfterHook:
+  Enabled: false
+
+RSpec/EmptyLineAfterSubject:
+  Enabled: false
+
+RSpec/HookArgument:
+  Enabled: false
+
+RSpec/InstanceVariable:
+  Enabled: false
+
+RSpec/LeadingSubject:
+  Enabled: false
+
+RSpec/LeakyConstantDeclaration:
+  Enabled: false
+
+RSpec/LetBeforeExamples:
+  Enabled: false
+
+RSpec/MultipleExpectations:
+  Enabled: false
+
+RSpec/PredicateMatcher:
+  Enabled: false
+  Strict: false
+
+RSpec/ScatteredLet:
+  Enabled: false
+
+RSpec/SubjectStub:
+  Enabled: false
+
+Rails/HasAndBelongsToMany:
+  Enabled: false
+
+Rails/InverseOf:
+  Enabled: false
+
+Rails/NegateInclude:
+  Enabled: false
+
+Rails/OrderById:
+  Enabled: false
+
+Rails/ReadWriteAttribute:
+  Enabled: false
+
+Rails/SaveBang:
+  Enabled: false
+  AllowedReceivers:
+    - FactoryBot
+    - Tempfile
+
+Rails/StrongParametersExpect:
+  Enabled: false
+
+Style/ArrayFirstLast:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+
+Style/CollectionMethods:
+  Enabled: false
+
+Style/MutableConstant:
+  Enabled: false
+
+Style/OptionHash:
+  Enabled: false
+  SuspiciousParamNames:
+    - options
+    - opts
+
+Style/RedundantSelf:
+  Enabled: false
+
+Style/RescueModifier:
+  Enabled: false
+
+Style/RescueStandardError:
+  Enabled: false
+
+Style/Send:
+  Enabled: false
+
+Style/StringConcatenation:
+  Enabled: false
+
+Style/SymbolArray:
+  Enabled: false
+
+Style/TrailingCommaInArrayLiteral:
+  Enabled: false
+  EnforcedStyleForMultiline: comma
+
+Style/TrailingCommaInHashLiteral:
+  Enabled: false
+  EnforcedStyleForMultiline: comma
+
+Style/WordArray:
   Enabled: false
 
 Konvenit/TicketReferenceComment:
